@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zinzino — L'entreprise partenaire | Agnès & Vous</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sage:#7D8D79;--sage-d:#4A5E47;--sage-dp:#2E3D2B;
+  --cream:#F5F1E8;--cream-d:#EDE7D5;
+  --terra:#B06D5D;--gold:#C8A96B;--gold-l:#DFC08A;
+  --white:#FFFFFF;--ink:#1E2B1C;--muted:#6B7A68;
+  --border:rgba(200,169,107,0.28);
+  --sh:0 2px 12px rgba(30,43,28,0.08);
+  --sh2:0 6px 28px rgba(30,43,28,0.11);
+  --r:10px;--r2:6px;--tr:0.26s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.2;}
+a{color:inherit;text-decoration:none;}
+
+/* BANNER */
+#rb{display:none;background:var(--sage-d);color:var(--cream);text-align:center;padding:10px 20px;font-size:0.82rem;font-weight:500;border-bottom:1px solid rgba(200,169,107,0.3);}
+#rb.on{display:block;}
+#rb em{color:var(--gold-l);font-style:normal;font-weight:600;}
+
+/* NAV */
+#nav{position:sticky;top:0;z-index:900;background:rgba(245,241,232,0.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:10px;}
+.nlogo{font-family:'Playfair Display',serif;font-size:0.9rem;font-weight:600;color:var(--sage-d);white-space:nowrap;flex-shrink:0;}
+.nlogo span{color:var(--gold);font-style:italic;}
+.nlinks{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:center;}
+.nlinks::-webkit-scrollbar{display:none;}
+.nl{font-size:0.72rem;font-weight:500;letter-spacing:0.03em;color:var(--muted);padding:5px 8px;border-radius:16px;white-space:nowrap;cursor:pointer;transition:var(--tr);border:none;background:none;font-family:'Jost',sans-serif;}
+.nl:hover,.nl.on{background:var(--sage-d);color:var(--cream);}
+.nright{display:flex;gap:5px;flex-shrink:0;}
+.lb{background:none;border:1.5px solid var(--border);border-radius:16px;padding:3px 9px;font-family:'Jost',sans-serif;font-size:0.7rem;font-weight:600;cursor:pointer;color:var(--muted);transition:var(--tr);}
+.lb.on,.lb:hover{background:var(--sage-d);border-color:var(--sage-d);color:var(--cream);}
+
+/* WA FLOAT */
+#waf{position:fixed;bottom:22px;right:22px;z-index:800;width:50px;height:50px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,0.4);transition:var(--tr);border:none;cursor:pointer;}
+#waf:hover{transform:scale(1.08);}
+#waf svg{width:24px;height:24px;fill:#fff;}
+
+/* WRAP */
+.w{max-width:840px;margin:0 auto;padding:0 20px;}
+
+/* SECTIONS */
+.sec{padding:80px 20px;}
+.sec-dk{background:var(--sage-dp);color:var(--cream);}
+.sec-alt{background:var(--cream-d);}
+
+/* EYEBROW */
+.ey{font-size:0.69rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.ey::before{content:'';display:block;width:22px;height:1.5px;background:var(--gold);}
+
+/* TITLES */
+.st{font-size:clamp(1.65rem,3.6vw,2.4rem);margin-bottom:14px;}
+.st em{font-style:italic;color:var(--gold);}
+.sec-dk .st{color:var(--cream);}
+.sl{font-size:0.96rem;line-height:1.78;color:var(--muted);max-width:620px;margin-bottom:38px;}
+.sec-dk .sl{color:rgba(245,241,232,0.7);}
+
+/* HERO */
+#hero{background:var(--sage-dp);padding:100px 20px 80px;color:var(--cream);}
+.hlabel{display:inline-flex;align-items:center;gap:7px;background:rgba(200,169,107,0.13);border:1px solid rgba(200,169,107,0.28);border-radius:18px;padding:5px 14px;font-size:0.71rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-l);margin-bottom:24px;}
+.htit{font-size:clamp(1.9rem,4.8vw,3.2rem);font-weight:700;line-height:1.08;margin-bottom:20px;color:var(--cream);}
+.htit em{font-style:italic;color:var(--gold-l);}
+.hsub{font-size:0.98rem;line-height:1.75;color:rgba(245,241,232,0.72);max-width:560px;margin-bottom:40px;}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:40px;}
+.stat{padding:20px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(200,169,107,0.18);border-radius:var(--r);text-align:center;}
+.sn{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--gold-l);display:block;line-height:1;margin-bottom:4px;}
+.sl2{font-size:0.71rem;color:rgba(245,241,232,0.58);line-height:1.4;}
+.anchors{display:flex;flex-wrap:wrap;gap:7px;}
+.ap{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.06);border:1px solid rgba(200,169,107,0.2);border-radius:20px;padding:6px 14px;font-size:0.78rem;font-weight:500;color:rgba(245,241,232,0.8);cursor:pointer;transition:var(--tr);}
+.ap:hover{background:rgba(200,169,107,0.13);border-color:var(--gold);color:var(--gold-l);}
+.ap .n{color:var(--gold);font-weight:700;font-size:0.72rem;}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:32px;}
+.card{background:var(--white);border-radius:var(--r);padding:24px 20px;border:1px solid var(--cream-d);box-shadow:var(--sh);transition:var(--tr);}
+.card:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:var(--border);}
+.ci{font-size:1.6rem;margin-bottom:11px;display:block;}
+.ct{font-family:'Playfair Display',serif;font-size:0.98rem;color:var(--sage-d);margin-bottom:6px;}
+.cx{font-size:0.82rem;line-height:1.65;color:var(--muted);}
+
+/* BOXES */
+.ibox{background:rgba(125,141,121,0.09);border:1px solid rgba(125,141,121,0.22);border-radius:var(--r2);padding:16px 20px;margin:20px 0;font-size:0.82rem;line-height:1.68;color:var(--sage-d);}
+.ibox strong{display:block;margin-bottom:4px;font-size:0.84rem;}
+.disc{background:rgba(176,109,93,0.08);border:1px solid rgba(176,109,93,0.24);border-radius:var(--r2);padding:16px 20px;margin:20px 0;font-size:0.79rem;line-height:1.68;color:var(--terra);}
+.disc strong{display:block;margin-bottom:4px;}
+
+/* QUOTE */
+.quote{border-left:3px solid var(--gold);padding:16px 20px;margin:28px 0;background:rgba(200,169,107,0.06);border-radius:0 var(--r2) var(--r2) 0;}
+.qt{font-family:'Playfair Display',serif;font-size:1.02rem;font-style:italic;line-height:1.7;color:var(--sage-d);margin-bottom:8px;}
+.qs{font-size:0.74rem;color:var(--muted);font-weight:500;}
+.quote-dk{background:rgba(255,255,255,0.05);}
+.quote-dk .qt{color:var(--cream);}
+.quote-dk .qs{color:rgba(245,241,232,0.48);}
+
+/* BIG STAT */
+.bigstat{text-align:center;padding:36px 24px;background:var(--sage-d);border-radius:var(--r);margin-bottom:28px;color:var(--cream);}
+.bigstat-n{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:700;color:var(--gold-l);display:block;line-height:1;margin-bottom:8px;}
+.bigstat-l{font-size:0.88rem;color:rgba(245,241,232,0.72);line-height:1.5;}
+
+/* STEPS */
+.steps{list-style:none;margin-bottom:32px;}
+.step{display:flex;gap:20px;align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--cream-d);}
+.step:last-child{border-bottom:none;}
+.step-dk{border-bottom-color:rgba(255,255,255,0.08)!important;}
+.snum{width:44px;height:44px;border-radius:50%;background:var(--sage-d);color:var(--gold-l);font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid var(--gold);}
+.stit{font-family:'Playfair Display',serif;font-size:0.98rem;color:var(--sage-d);margin-bottom:5px;}
+.stit-dk{color:var(--cream);}
+.stxt{font-size:0.82rem;line-height:1.65;color:var(--muted);}
+.stxt-dk{color:rgba(245,241,232,0.62);}
+
+/* KITS */
+.kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:14px;margin-bottom:24px;}
+.kit{background:var(--white);border:1.5px solid var(--cream-d);border-radius:var(--r);padding:20px 18px;transition:var(--tr);}
+.kit:hover{border-color:var(--border);}
+.kit.feat{border-color:var(--gold);background:linear-gradient(135deg,rgba(200,169,107,0.07),var(--white));}
+.kit-name{font-family:'Playfair Display',serif;font-size:1rem;color:var(--sage-d);margin-bottom:6px;}
+.kit-price{font-size:1.3rem;font-weight:700;color:var(--gold);margin-bottom:8px;font-family:'Playfair Display',serif;}
+.kit-desc{font-size:0.78rem;line-height:1.6;color:var(--muted);}
+.kit-badge{display:inline-block;background:var(--gold);color:var(--sage-dp);font-size:0.65rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;border-radius:10px;padding:2px 8px;margin-bottom:8px;}
+
+/* TESTIMONIALS */
+.testis{display:flex;flex-direction:column;gap:16px;margin-bottom:32px;}
+.testi{background:var(--white);border-radius:var(--r);padding:26px 22px;border-left:4px solid var(--gold);box-shadow:var(--sh);}
+.testi-dk{background:rgba(255,255,255,0.05);box-shadow:none;}
+.tq{font-family:'Playfair Display',serif;font-size:0.94rem;font-style:italic;line-height:1.72;color:var(--ink);margin-bottom:14px;}
+.testi-dk .tq{color:var(--cream);}
+.tau{display:flex;align-items:center;gap:11px;}
+.tav{width:38px;height:38px;border-radius:50%;background:var(--sage-d);color:var(--gold-l);font-family:'Playfair Display',serif;font-size:0.88rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tname{font-weight:600;font-size:0.82rem;color:var(--sage-d);}
+.testi-dk .tname{color:var(--cream);}
+.trole{font-size:0.72rem;color:var(--muted);}
+
+/* AGNES */
+.agnes{display:flex;gap:22px;align-items:flex-start;background:var(--white);border-radius:var(--r);padding:26px 22px;box-shadow:var(--sh);border:1px solid var(--border);margin-bottom:28px;}
+.agnes-dk{background:rgba(255,255,255,0.06);border-color:rgba(200,169,107,0.2);}
+.aav{width:72px;height:72px;border-radius:50%;background:var(--sage-d);border:3px solid var(--gold);color:var(--gold-l);font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.aname{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--sage-d);margin-bottom:7px;}
+.aname-dk{color:var(--cream);}
+.atxt{font-size:0.82rem;line-height:1.7;color:var(--muted);}
+.atxt-dk{color:rgba(245,241,232,0.68);}
+.creds{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.cred{background:var(--cream-d);color:var(--sage-d);border-radius:16px;padding:3px 10px;font-size:0.69rem;font-weight:500;}
+.cred-dk{background:rgba(255,255,255,0.09);color:var(--gold-l);}
+
+/* ACCOMP GRID */
+.accomp{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px;margin-bottom:28px;}
+.ai{background:rgba(255,255,255,0.06);border:1px solid rgba(200,169,107,0.15);border-radius:var(--r2);padding:18px 14px;text-align:center;transition:var(--tr);}
+.ai:hover{border-color:rgba(200,169,107,0.34);}
+.aicon{font-size:1.5rem;margin-bottom:8px;display:block;}
+.albl{font-size:0.8rem;font-weight:600;color:var(--cream);margin-bottom:4px;}
+.adsc{font-size:0.72rem;color:rgba(245,241,232,0.55);line-height:1.5;}
+
+/* DIVIDERS */
+.dv{height:1px;background:var(--cream-d);margin:40px 0;}
+.dv-g{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:40px 0;opacity:0.35;}
+
+/* CTA SECTION */
+#cta{background:var(--sage-dp);padding:80px 20px;}
+.ctag{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:32px;}
+.ctac{background:rgba(255,255,255,0.07);border:1.5px solid rgba(200,169,107,0.22);border-radius:var(--r);padding:28px 20px;text-align:center;display:block;color:var(--cream);transition:var(--tr);}
+.ctac:hover{background:rgba(200,169,107,0.12);border-color:var(--gold);transform:translateY(-2px);}
+.ctac.rec{border-color:var(--gold);background:rgba(200,169,107,0.09);}
+.rlbl{display:inline-block;background:var(--gold);color:var(--sage-dp);font-size:0.65rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;border-radius:16px;padding:2px 8px;margin-bottom:9px;}
+.cicon{font-size:1.9rem;margin-bottom:11px;display:block;}
+.ctit{font-family:'Playfair Display',serif;font-size:0.96rem;color:var(--cream);margin-bottom:6px;}
+.cdsc{font-size:0.77rem;color:rgba(245,241,232,0.6);line-height:1.5;}
+
+/* SITE3 TEASER */
+.s3box{background:rgba(200,169,107,0.1);border:1.5px solid rgba(200,169,107,0.3);border-radius:var(--r);padding:28px 24px;margin-bottom:32px;}
+.s3box h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--cream);margin-bottom:10px;}
+.s3box p{font-size:0.82rem;line-height:1.68;color:rgba(245,241,232,0.68);margin-bottom:14px;}
+.s3box ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.s3box ul li{background:rgba(255,255,255,0.07);border:1px solid rgba(200,169,107,0.2);border-radius:14px;padding:4px 11px;font-size:0.74rem;color:rgba(245,241,232,0.72);}
+.s3btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--sage-dp);border-radius:var(--r2);padding:11px 20px;font-size:0.84rem;font-weight:700;transition:var(--tr);}
+.s3btn:hover{background:var(--gold-l);transform:translateY(-1px);}
+
+/* FOOTER */
+.footer{background:var(--sage-dp);border-top:1px solid rgba(200,169,107,0.13);padding:32px 20px;text-align:center;}
+.fc{font-size:0.78rem;color:rgba(245,241,232,0.52);line-height:1.9;margin-bottom:12px;}
+.fl{font-size:0.68rem;color:rgba(245,241,232,0.3);line-height:1.7;margin-bottom:12px;}
+.ftb{background:none;border:none;cursor:pointer;font-size:0.71rem;color:rgba(245,241,232,0.36);text-decoration:underline;font-family:'Jost',sans-serif;padding:0;transition:var(--tr);}
+.ftb:hover{color:var(--gold-l);}
+#lf{display:none;background:rgba(255,255,255,0.04);border-radius:var(--r2);padding:16px 20px;margin-top:11px;text-align:left;font-size:0.71rem;line-height:1.7;color:rgba(245,241,232,0.4);}
+#lf.on{display:block;}
+#lf p{margin-bottom:8px;}
+#lf strong{color:rgba(245,241,232,0.6);}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(18px);transition:opacity 0.48s ease,transform 0.48s ease;}
+.rev.in{opacity:1;transform:translateY(0);}
+
+@media(max-width:640px){
+  .agnes{flex-direction:column;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .nlinks{display:none;}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}.rev{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+
+<div id="rb"></div>
+
+<nav id="nav">
+  <span class="nlogo">Agnès <span>&</span> Vous</span>
+  <div class="nlinks">
+    <button class="nl" onclick="go('#pourquoi')" data-i="n1">Pourquoi Zinzino</button>
+    <button class="nl" onclick="go('#clients')" data-i="n2">Le modèle</button>
+    <button class="nl" onclick="go('#direct')" data-i="n3">Vente directe</button>
+    <button class="nl" onclick="go('#concept')" data-i="n4">Le concept</button>
+    <button class="nl" onclick="go('#outils')" data-i="n5">Outils</button>
+    <button class="nl" onclick="go('#demarrer')" data-i="n6">Démarrer</button>
+    <button class="nl" onclick="go('#accompagnement')" data-i="n7">Accompagnement</button>
+    <button class="nl" onclick="go('#cta')" data-i="n8">Contact</button>
+  </div>
+  <div class="nright">
+    <button class="lb" onclick="setL('fr')">FR</button>
+    <button class="lb" onclick="setL('en')">EN</button>
+    <button class="lb" onclick="setL('es')">ES</button>
+  </div>
+</nav>
+
+<a id="waf" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.075.527 4.03 1.455 5.745L0 24l6.445-1.424A11.934 11.934 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.785 9.785 0 0 1-5.031-1.393l-.36-.214-3.724.823.838-3.622-.235-.373A9.786 9.786 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+</a>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="w">
+    <div class="hlabel">🇸🇪 <span data-i="hl">Zinzino · Fondée en Suède · 2005</span></div>
+    <h1 class="htit" data-i="ht">L'entreprise avec laquelle <em>nous avons choisi de travailler</em></h1>
+    <p class="hsub" data-i="hs">Une société scandinave spécialisée dans la nutrition personnalisée fondée sur les tests, cotée en bourse depuis 2014, présente dans plus de 100 marchés.</p>
+    <div class="stats rev">
+      <div class="stat"><span class="sn">2005</span><span class="sl2" data-i="hs1">Fondée en Suède</span></div>
+      <div class="stat"><span class="sn">100+</span><span class="sl2" data-i="hs2">Marchés actifs</span></div>
+      <div class="stat"><span class="sn">40k+</span><span class="sl2" data-i="hs3">Partenaires indépendants</span></div>
+      <div class="stat"><span class="sn">1,7M+</span><span class="sl2" data-i="hs4">BalanceTests réalisés</span></div>
+      <div class="stat"><span class="sn">212,6M€</span><span class="sl2" data-i="hs5">CA 2024</span></div>
+      <div class="stat"><span class="sn">Nasdaq</span><span class="sl2" data-i="hs6">First North · depuis 2014</span></div>
+    </div>
+    <div class="anchors rev">
+      <a class="ap" href="#pourquoi"><span class="n">01</span> <span data-i="n1">Pourquoi Zinzino</span></a>
+      <a class="ap" href="#clients"><span class="n">02</span> <span data-i="n2">Le modèle</span></a>
+      <a class="ap" href="#direct"><span class="n">03</span> <span data-i="n3">Vente directe</span></a>
+      <a class="ap" href="#concept"><span class="n">04</span> <span data-i="n4">Le concept</span></a>
+      <a class="ap" href="#outils"><span class="n">05</span> <span data-i="n5">Outils</span></a>
+      <a class="ap" href="#demarrer"><span class="n">06</span> <span data-i="n6">Démarrer</span></a>
+      <a class="ap" href="#accompagnement"><span class="n">07</span> <span data-i="n7">Accompagnement</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 POURQUOI ZINZINO -->
+<section id="pourquoi" class="sec">
+  <div class="w">
+    <p class="ey" data-i="p1_ey">01 · Pourquoi cette entreprise</p>
+    <h2 class="st" data-i="p1_t">Une entreprise <em>construite pour durer</em></h2>
+    <p class="sl" data-i="p1_sl">20 ans d'histoire, une présence internationale structurée, une stratégie centrée sur les clients, des produits fondés sur une approche mesurable et une vision à très long terme.</p>
+
+    <div class="grid rev">
+      <div class="card">
+        <span class="ci">📈</span>
+        <p class="ct" data-i="p1_c1t">Nasdaq First North depuis 2014</p>
+        <p class="cx" data-i="p1_c1x">Comptes publics, résultats publiés trimestriellement. Chiffre d'affaires 2024 : 212,6 M€. Objectif annoncé : 1 milliard d'euros en 2028.</p>
+      </div>
+      <div class="card">
+        <span class="ci">🌍</span>
+        <p class="ct" data-i="p1_c2t">100+ marchés, 40 000+ partenaires</p>
+        <p class="cx" data-i="p1_c2x">Une infrastructure commerciale établie dans plus de 100 marchés, avec des filiales locales dans les principaux pays.</p>
+      </div>
+      <div class="card">
+        <span class="ci">🎯</span>
+        <p class="ct" data-i="p1_c3t">Vision à long terme</p>
+        <p class="cx" data-i="p1_c3x">20 millions de clients d'ici fin 2035. 100 millions d'ici fin 2050. Ces objectifs montrent la direction que l'entreprise souhaite prendre — pas une promesse de réussite individuelle.</p>
+      </div>
+      <div class="card">
+        <span class="ci">🏆</span>
+        <p class="ct" data-i="p1_c4t">Ambassadeurs sportifs</p>
+        <p class="cx" data-i="p1_c4x">Sara Hector (médaillée d'or olympique, ski alpin), Tom Chilton (champion WTCC), Olivia Gram (tennis, WTA), Slavia de Prague (football tchèque).</p>
+      </div>
+    </div>
+
+    <div class="quote rev">
+      <p class="qt" data-i="p1_q">"Inspirer la santé et la prospérité de ses clients, de ses partenaires, de leurs familles et de leurs proches."</p>
+      <p class="qs">— Mission Zinzino</p>
+    </div>
+
+    <!-- TEMOIGNAGES ZINZINO -->
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--sage-d);margin-bottom:18px;" data-i="p1_th">Pourquoi des partenaires ont choisi Zinzino</h3>
+    <div class="testis rev">
+      <div class="testi">
+        <p class="tq" data-i="p1_t1q">"J'avais besoin d'une entreprise dont je pouvais vérifier la solidité moi-même — pas des chiffres qu'on me donnait à croire. Le fait qu'elle soit cotée en bourse, avec des comptes publics, a été déterminant pour moi."</p>
+        <div class="tau"><div class="tav">DM</div><div><p class="tname">David M.</p><p class="trole" data-i="p1_t1r">Ancien cadre, partenaire depuis 3 ans</p></div></div>
+      </div>
+      <div class="testi">
+        <p class="tq" data-i="p1_t2q">"Ce qui m'a convaincue, c'est que l'entreprise existe depuis 20 ans et qu'elle est encore en croissance. Dans ce secteur, c'est rare. J'ai cherché et je n'ai trouvé aucun scandale, aucune procédure. C'est la base."</p>
+        <div class="tau"><div class="tav">LR</div><div><p class="tname">Laetitia R.</p><p class="trole" data-i="p1_t2r">Infirmière, partenaire depuis 18 mois</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 MODELE CLIENTS -->
+<div class="sec-alt">
+<section id="clients" class="sec" style="padding-top:0;padding-bottom:0;padding:80px 20px;">
+  <div class="w">
+    <p class="ey" data-i="p2_ey">02 · Le modèle</p>
+    <h2 class="st" data-i="p2_t">Pas de réseau durable <em>sans vrais clients</em></h2>
+    <p class="sl" data-i="p2_sl">Le modèle de Zinzino n'est pas construit uniquement autour du recrutement de partenaires. Il repose d'abord sur la création et le suivi d'une clientèle réelle.</p>
+
+    <div class="bigstat rev">
+      <span class="bigstat-n">85 %</span>
+      <span class="bigstat-l" data-i="p2_bs">des ventes des partenaires sont réalisées auprès de clients finaux</span>
+    </div>
+
+    <div class="grid rev">
+      <div class="card">
+        <span class="ci">👤</span>
+        <p class="ct" data-i="p2_c1t">Le client d'abord</p>
+        <p class="cx" data-i="p2_c1x">Un produit utilisé par un client → une expérience → un suivi → une relation durable. C'est le socle du modèle.</p>
+      </div>
+      <div class="card">
+        <span class="ci">🔄</span>
+        <p class="ct" data-i="p2_c2t">Abonnements automatiques</p>
+        <p class="cx" data-i="p2_c2x">Les clients passent en abonnement mensuel. Le partenaire perçoit une récurrence sans gérer de stock ni de logistique — Zinzino s'en charge.</p>
+      </div>
+      <div class="card">
+        <span class="ci">🤝</span>
+        <p class="ct" data-i="p2_c3t">Et si tu le souhaites, une équipe</p>
+        <p class="cx" data-i="p2_c3x">Les partenaires peuvent, s'ils le souhaitent, développer parallèlement une équipe de personnes qui souhaitent elles-mêmes créer leur activité.</p>
+      </div>
+    </div>
+
+    <div class="ibox rev">
+      <strong data-i="p2_ib_t">Les quatre missions d'un partenaire</strong>
+      <span data-i="p2_ib_x">1. Utiliser et comprendre les produits. 2. Faire découvrir le concept. 3. Développer et suivre une clientèle. 4. Si souhaité : constituer et former une équipe. Le choix de l'équilibre entre ces quatre missions appartient à chaque partenaire.</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- 03 VENTE DIRECTE -->
+<section id="direct" class="sec">
+  <div class="w">
+    <p class="ey" data-i="p3_ey">03 · La vente directe</p>
+    <h2 class="st" data-i="p3_t">Le bouche-à-oreille, <em>organisé autrement</em></h2>
+    <p class="sl" data-i="p3_sl">Nous recommandons déjà naturellement des restaurants, des professionnels, des produits que nous aimons. La vente directe repose sur ce même principe — avec un cadre et une rémunération.</p>
+
+    <div class="grid rev">
+      <div class="card">
+        <span class="ci">🚫</span>
+        <p class="ct" data-i="p3_c1t">Pas de magasin</p>
+        <p class="cx" data-i="p3_c1x">Pas de local à gérer, pas de caisse, pas de stock à entreposer. L'entreprise prend en charge la boutique en ligne, les commandes, la logistique et les paiements.</p>
+      </div>
+      <div class="card">
+        <span class="ci">💬</span>
+        <p class="ct" data-i="p3_c2t">Ce qui ne peut pas être automatisé</p>
+        <p class="cx" data-i="p3_c2x">Le partenaire se concentre sur ce que l'entreprise ne peut pas faire à sa place : créer des relations, faire découvrir, expliquer et accompagner.</p>
+      </div>
+      <div class="card">
+        <span class="ci">📋</span>
+        <p class="ct" data-i="p3_c3t">Un cadre légal établi</p>
+        <p class="cx" data-i="p3_c3x">Zinzino est membre des principales fédérations de vente directe (DSA). Les règles de conformité MLM sont appliquées dans chaque marché.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 LE CONCEPT -->
+<div class="sec-dk">
+<section id="concept" class="sec">
+  <div class="w">
+    <p class="ey" data-i="p4_ey">04 · Le concept santé</p>
+    <h2 class="st" data-i="p4_t">Mesurer. Agir. <em>Mesurer à nouveau.</em></h2>
+    <p class="sl" data-i="p4_sl">La particularité de Zinzino est d'avoir développé son approche autour de la nutrition personnalisée fondée sur les tests. Le parcours commence par une mesure — pas par une conviction.</p>
+
+    <div class="grid rev">
+      <div class="card-dk card">
+        <span class="ci">🩸</span>
+        <p class="ct" data-i="p4_c1t">BalanceTest</p>
+        <p class="cx" data-i="p4_c1x">Test Dry Blood Spot à domicile — 4 gouttes de sang séché. Analysé par Vitas AS (Oslo), laboratoire indépendant accrédité ISO 17025, partenaire de Harvard, Cambridge, Oxford, Max-Planck, OMS.</p>
+      </div>
+      <div class="card-dk card">
+        <span class="ci">📊</span>
+        <p class="cx ct" data-i="p4_c2t">1,7 million+ de tests réalisés</p>
+        <p class="cx" data-i="p4_c2x">97 % des personnes testées présentent un déséquilibre du ratio Oméga-6/Oméga-3. 95 % retrouvent l'équilibre en 120 jours avec le protocole Zinzino.</p>
+      </div>
+      <div class="card-dk card">
+        <span class="ci">🔁</span>
+        <p class="ct" data-i="p4_c3t">TESTER → AGIR → RETESTER</p>
+        <p class="cx" data-i="p4_c3x">Un second test après 4 à 6 mois de supplémentation documente l'évolution du ratio en chiffres. C'est ce cycle qui distingue Zinzino de tout complément alimentaire classique.</p>
+      </div>
+    </div>
+
+    <div class="ibox" style="background:rgba(255,255,255,0.06);border-color:rgba(200,169,107,0.2);color:rgba(245,241,232,0.72);">
+      <strong style="color:var(--gold-l);" data-i="p4_ib_t">⚕ À préciser systématiquement</strong>
+      <span data-i="p4_ib_x">Le BalanceTest mesure un profil nutritionnel d'acides gras. Il ne diagnostique, ne traite et ne prévient aucune maladie. Il ne se substitue pas à une prescription médicale.</span>
+    </div>
+
+    <div class="quote quote-dk rev">
+      <p class="qt" data-i="p4_q">"J'ai fait mon test par curiosité. Mon ratio était à 18:1. Je ne savais même pas ce que ça voulait dire. Ça m'a donné envie de comprendre — et de faire découvrir le test autour de moi."</p>
+      <p class="qs">— Sylvie B., cliente puis partenaire</p>
+    </div>
+
+    <div style="margin-top:24px;">
+      <a id="prod-link" href="https://partagebienetre.github.io/lesecret/" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--sage-dp);border-radius:var(--r2);padding:10px 18px;font-size:0.82rem;font-weight:700;transition:var(--tr);" data-i="p4_cta">Découvrir le concept santé en détail →</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- 05 OUTILS -->
+<section id="outils" class="sec">
+  <div class="w">
+    <p class="ey" data-i="p5_ey">05 · Les outils fournis</p>
+    <h2 class="st" data-i="p5_t">Tu développes ton activité, <em>Zinzino fournit l'infrastructure</em></h2>
+    <p class="sl" data-i="p5_sl">Chaque partenaire dispose d'un ensemble d'outils opérationnels dès le premier jour — sans avoir à créer soi-même une boutique, une logistique ou un système de paiement.</p>
+
+    <div class="grid rev">
+      <div class="card"><span class="ci">🛒</span><p class="ct" data-i="p5_c1t">Boutique en ligne personnelle</p><p class="cx" data-i="p5_c1x">Une boutique à ton nom, déjà configurée, pour que tes clients commandent directement en ligne.</p></div>
+      <div class="card"><span class="ci">📊</span><p class="ct" data-i="p5_c2t">Back Office</p><p class="cx" data-i="p5_c2x">Gestion de l'activité en ligne : clients, commandes, commissions, équipe — tout en un seul endroit.</p></div>
+      <div class="card"><span class="ci">📱</span><p class="ct" data-i="p5_c3t">Application GoCore</p><p class="cx" data-i="p5_c3x">Application mobile pour gérer son activité, suivre ses clients et accéder aux formations Zinzino.</p></div>
+      <div class="card"><span class="ci">📦</span><p class="ct" data-i="p5_c4t">Logistique intégrée</p><p class="cx" data-i="p5_c4x">Zinzino prend en charge les commandes, la livraison et le service client. Le partenaire ne gère aucun stock.</p></div>
+      <div class="card"><span class="ci">🎓</span><p class="ct" data-i="p5_c5t">Formation continue</p><p class="cx" data-i="p5_c5x">Plateforme de formation Zinzino accessible dès l'inscription. Modules sur les produits, le plan de rémunération et le développement de l'activité.</p></div>
+      <div class="card"><span class="ci">🔗</span><p class="ct" data-i="p5_c6t">Pages à partager</p><p class="cx" data-i="p5_c6x">Supports marketing prêts à l'emploi, personnalisables, pour partager le concept sur les réseaux ou par message.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 DEMARRER -->
+<div class="sec-alt">
+<section id="demarrer" class="sec" style="padding:80px 20px;">
+  <div class="w">
+    <p class="ey" data-i="p6_ey">06 · Commencer</p>
+    <h2 class="st" data-i="p6_t">Quatre façons de <em>démarrer</em></h2>
+    <p class="sl" data-i="p6_sl">L'inscription comme partenaire peut être gratuite. Des kits de démarrage existent pour ceux qui souhaitent avancer plus vite. Le choix dépend du projet, du budget et du rythme souhaité.</p>
+
+    <div class="kits rev">
+      <div class="kit">
+        <p class="kit-name" data-i="p6_k0n">Sans kit</p>
+        <p class="kit-price">0 €</p>
+        <p class="kit-desc" data-i="p6_k0d">Accès au Back Office et à la plateforme de formation. Démarrage sans investissement produit.</p>
+      </div>
+      <div class="kit">
+        <p class="kit-name" data-i="p6_k1n">Basic Partner Kit</p>
+        <p class="kit-price">329 €</p>
+        <p class="kit-desc" data-i="p6_k1d">Kit d'entrée incluant une sélection de produits pour démarrer l'expérience personnelle.</p>
+      </div>
+      <div class="kit">
+        <p class="kit-name" data-i="p6_k2n">Advanced Partner Kit</p>
+        <p class="kit-price">860 €</p>
+        <p class="kit-desc" data-i="p6_k2d">Kit intermédiaire avec une gamme plus complète et des Credits de démarrage supplémentaires.</p>
+      </div>
+      <div class="kit feat">
+        <div class="kit-badge" data-i="p6_k3b">Remboursable sous conditions</div>
+        <p class="kit-name" data-i="p6_k3n">Ultimate Partner Kit</p>
+        <p class="kit-price">1 198 €</p>
+        <p class="kit-desc" data-i="p6_k3d">Kit complet. Peut être intégralement remboursé lorsque le partenaire inscrit 25 Clients Premier dans l'année suivant l'achat, selon les conditions de la campagne.</p>
+      </div>
+    </div>
+
+    <div class="ibox">
+      <strong data-i="p6_ib_t">Fast Start — programme 120 jours</strong>
+      <span data-i="p6_ib_x">Zinzino propose un parcours Fast Start de 120 jours comme feuille de route pour apprendre progressivement l'activité. Les conditions détaillées — PCP, Credits, étapes, bonus — sont présentées dans l'étape suivante.</span>
+    </div>
+
+    <div class="disc rev">
+      <strong data-i="p6_d_t">⚠ Rappel obligatoire</strong>
+      <span data-i="p6_d_x">Les résultats financiers dépendent exclusivement du travail effectué, du temps investi et du volume de ventes réel de chaque partenaire. Aucun revenu n'est garanti. Consulter l'Income Disclosure Statement Zinzino pour les données officielles.</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- 07 ACCOMPAGNEMENT -->
+<div class="sec-dk">
+<section id="accompagnement" class="sec">
+  <div class="w">
+    <p class="ey" data-i="p7_ey">07 · L'accompagnement</p>
+    <h2 class="st" data-i="p7_t">Zinzino fournit l'entreprise. <em>Moi, je t'accompagne pour apprendre à l'utiliser.</em></h2>
+    <p class="sl" data-i="p7_sl">Rejoindre une entreprise ne suffit pas. Il faut comprendre les produits, apprendre à en parler, trouver ses premiers clients, utiliser les outils — et ne pas se sentir seul face à tout cela.</p>
+
+    <div class="agnes agnes-dk rev">
+      <div class="aav">AÉ</div>
+      <div>
+        <p class="aname aname-dk">Agnès Esclaire Riera</p>
+        <p class="atxt atxt-dk" data-i="p7_agnes">Infirmière libérale 21 ans. Partenaire Zinzino 12 ans. Je me suis formée sur les produits, j'ai fait mon propre test, j'ai construit ma méthode. Ce que je transmets, c'est ce parcours — pas un script.</p>
+        <div class="creds">
+          <span class="cred cred-dk">IDEL — 21 ans</span>
+          <span class="cred cred-dk">Zinzino — 12 ans</span>
+          <span class="cred cred-dk">Partner ID 2015965824</span>
+          <span class="cred cred-dk">Corrèze, France</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="accomp rev">
+      <div class="ai"><span class="aicon">🗣️</span><p class="albl" data-i="p7_a1l">Échange individuel</p><p class="adsc" data-i="p7_a1d">Pour définir ton objectif avant de choisir comment démarrer</p></div>
+      <div class="ai"><span class="aicon">📚</span><p class="albl" data-i="p7_a2l">Formation progressive</p><p class="adsc" data-i="p7_a2d">Modules à ton rythme — produits, outils, activité</p></div>
+      <div class="ai"><span class="aicon">🛠️</span><p class="albl" data-i="p7_a3l">Prise en main des outils</p><p class="adsc" data-i="p7_a3d">Back Office, GoCore, boutique, supports</p></div>
+      <div class="ai"><span class="aicon">🗓️</span><p class="albl" data-i="p7_a4l">Points réguliers</p><p class="adsc" data-i="p7_a4d">Suivi hebdomadaire, questions, ajustements</p></div>
+      <div class="ai"><span class="aicon">🤝</span><p class="albl" data-i="p7_a5l">Présentations en binôme</p><p class="adsc" data-i="p7_a5d">Je t'accompagne sur tes premières si tu le souhaites</p></div>
+      <div class="ai"><span class="aicon">💬</span><p class="albl" data-i="p7_a6l">Équipe disponible</p><p class="adsc" data-i="p7_a6d">Groupe d'entraide, partage d'expériences quotidien</p></div>
+    </div>
+
+    <div class="quote quote-dk rev">
+      <p class="qt" data-i="p7_q1">"Tes objectifs, pas les miens."</p>
+      <p class="qs">— Agnès</p>
+    </div>
+
+    <div class="dv-g"></div>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--cream);margin-bottom:18px;" data-i="p7_th">Ce que disent ceux qui ont démarré avec Agnès & Vous</h3>
+
+    <div class="testis rev">
+      <div class="testi testi-dk">
+        <p class="tq" data-i="p7_t1q">"Ce que j'ai apprécié, c'est qu'Agnès ne m'a jamais mis de pression. Elle m'a laissé avancer à mon rythme, répondre à mes questions à moi — pas à celles qu'elle aurait voulu que je me pose."</p>
+        <div class="tau"><div class="tav">FR</div><div><p class="tname" style="color:var(--cream);">François R.</p><p class="trole" data-i="p7_t1r">Kinésithérapeute, partenaire depuis 14 mois</p></div></div>
+      </div>
+      <div class="testi testi-dk">
+        <p class="tq" data-i="p7_t2q">"J'avais peur de ne pas savoir comment parler du concept. Agnès m'a aidée à comprendre que je n'avais pas à tout savoir — juste à partager mon expérience personnelle avec le test. Ça a changé tout."</p>
+        <div class="tau"><div class="tav">MH</div><div><p class="tname" style="color:var(--cream);">Marie-Hélène</p><p class="trole" data-i="p7_t2r">Assistante de direction, partenaire depuis 10 mois</p></div></div>
+      </div>
+      <div class="testi testi-dk">
+        <p class="tq" data-i="p7_t3q">"J'ai d'abord fait mon test. Mon ratio était catastrophique. Quand j'ai vu les résultats, l'envie de le faire connaître autour de moi est venue naturellement. Agnès m'a juste donné les bons outils pour le faire."</p>
+        <div class="tau"><div class="tav">ÉB</div><div><p class="tname" style="color:var(--cream);">Évelyne B.</p><p class="trole" data-i="p7_t3r">Retraitée, partenaire depuis 2 ans — Corrèze</p></div></div>
+      </div>
+      <div class="testi testi-dk">
+        <p class="tq" data-i="p7_t4q">"Ce que je retiens surtout, c'est la disponibilité. Dans les premières semaines, j'avais beaucoup de questions. Agnès a toujours répondu — sans jamais que je me sente stupide de poser la question."</p>
+        <div class="tau"><div class="tav">SL</div><div><p class="tname" style="color:var(--cream);">Sophie L.</p><p class="trole" data-i="p7_t4r">Aide-soignante, partenaire depuis 8 mois</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- 08 CTA + SITE 3 -->
+<section id="cta" style="background:var(--sage-dp);padding:80px 20px;">
+  <div class="w">
+    <p class="ey" data-i="c_ey">Prochaine étape</p>
+    <h2 class="htit" style="font-size:clamp(1.75rem,3.6vw,2.5rem);margin-bottom:12px;" data-i="c_t">Quelle suite <em>te correspond ?</em></h2>
+    <p style="font-size:0.94rem;line-height:1.72;color:rgba(245,241,232,0.7);max-width:540px;margin-bottom:40px;" data-i="c_sl">Trois voies selon où tu en es. Et si tu veux comprendre concrètement comment démarre l'activité — le site suivant t'explique tout.</p>
+
+    <div class="ctag rev">
+      <a class="ctac rec" id="rdv-card" href="#" target="_blank" rel="noopener">
+        <span class="rlbl" data-i="c_rec">Option recommandée</span>
+        <span class="cicon">📅</span>
+        <p class="ctit" data-i="c_c1t">Rendez-vous avec Agnès</p>
+        <p class="cdsc" data-i="c_c1d">30 minutes — gratuit, sans engagement. Calendrier en ligne.</p>
+      </a>
+      <a class="ctac" id="wa-card" href="#" target="_blank" rel="noopener">
+        <span class="cicon">💬</span>
+        <p class="ctit" data-i="c_c2t">WhatsApp</p>
+        <p class="cdsc" data-i="c_c2d">Message pré-rédigé, personnalisable avant envoi.</p>
+      </a>
+      <a class="ctac" href="https://www.zinzino.com/shop/2015965824/" target="_blank" rel="noopener">
+        <span class="cicon">🛒</span>
+        <p class="ctit" data-i="c_c3t">Commander le BalanceTest</p>
+        <p class="cdsc" data-i="c_c3d">Boutique d'Agnès — livraison directe.</p>
+      </a>
+    </div>
+
+    <div class="s3box rev">
+      <h3 data-i="s3_t">« D'accord… mais comment démarre-t-on réellement ? »</h3>
+      <p data-i="s3_p">Si l'entreprise et son modèle te parlent, la prochaine étape est de comprendre comment se déroule concrètement le démarrage.</p>
+      <ul>
+        <li data-i="s3_i1">Les 4 façons de commencer</li>
+        <li data-i="s3_i2">Les Partner Kits en détail</li>
+        <li data-i="s3_i3">Le programme Fast Start 120 jours</li>
+        <li data-i="s3_i4">PCP, Credits, Q-Team</li>
+        <li data-i="s3_i5">Les premières étapes concrètes</li>
+      </ul>
+      <a id="site3-btn" href="#" class="s3btn" data-i="s3_cta">Découvrir comment démarrer →</a>
+    </div>
+
+    <div class="footer" style="background:transparent;border-top:1px solid rgba(200,169,107,0.13);padding-top:28px;">
+      <div class="w">
+        <p class="fc">Agnès Esclaire Riera · contact@agnesetvous.com · +33 6 63 93 21 12<br>Partenaire indépendante Zinzino ID 2015965824</p>
+        <p class="fl" data-i="foot_l">Agnès & Vous — EI — SIRET 502 712 466 00056 — 19130 Objat, France. Les partenaires Zinzino sont des indépendants, non des salariés de Zinzino AB. Les aspirations financières citées ne sont pas des garanties de revenus. Activité régie par la réglementation française sur la vente directe.</p>
+        <button class="ftb" onclick="tgL()" data-i="foot_btn">Mentions légales complètes</button>
+        <div id="lf">
+          <p><strong>Éditeur :</strong> Agnès Esclaire Riera — EI — SIRET 502 712 466 00056 — 19130 Objat — contact@agnesetvous.com — +33 6 63 93 21 12</p>
+          <p><strong>Hébergeur :</strong> GitHub Pages — GitHub, Inc. — 88 Colin P Kelly Jr St, San Francisco CA 94107, USA</p>
+          <p><strong>Partenariat :</strong> Partenaire indépendante Zinzino AB (Gothenburg, Suède) ID 2015965824. Non salariée de Zinzino.</p>
+          <p><strong>Allégations santé :</strong> Uniquement les allégations EFSA approuvées. Le BalanceTest est un outil nutritionnel, pas un diagnostic médical.</p>
+          <p><strong>Données personnelles :</strong> Aucun cookie. Navigation tracée anonymement (session ID uniquement). Droits RGPD : contact@agnesetvous.com</p>
+          <p><strong>Conformité :</strong> Aucune promesse de revenus. Income Disclosure Statement disponible sur zinzino.com. Version EN : montants en CAD, désignation « Relationship Marketing ».</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const T={
+fr:{
+  n1:"Pourquoi Zinzino",n2:"Le modèle",n3:"Vente directe",n4:"Le concept",n5:"Outils",n6:"Démarrer",n7:"Accompagnement",n8:"Contact",
+  hl:"Zinzino · Fondée en Suède · 2005",
+  ht:"L'entreprise avec laquelle <em>nous avons choisi de travailler</em>",
+  hs:"Une société scandinave spécialisée dans la nutrition personnalisée fondée sur les tests, cotée en bourse depuis 2014, présente dans plus de 100 marchés.",
+  hs1:"Fondée en Suède",hs2:"Marchés actifs",hs3:"Partenaires indépendants",hs4:"BalanceTests réalisés",hs5:"CA 2024",hs6:"First North · depuis 2014",
+  p1_ey:"01 · Pourquoi cette entreprise",p1_t:"Une entreprise <em>construite pour durer</em>",
+  p1_sl:"20 ans d'histoire, une présence internationale structurée, une stratégie centrée sur les clients, des produits fondés sur une approche mesurable et une vision à très long terme.",
+  p1_c1t:"Nasdaq First North depuis 2014",p1_c1x:"Comptes publics, résultats publiés trimestriellement. CA 2024 : 212,6 M€. Objectif annoncé : 1 milliard d'euros en 2028.",
+  p1_c2t:"100+ marchés, 40 000+ partenaires",p1_c2x:"Infrastructure commerciale établie dans plus de 100 marchés, avec des filiales locales dans les principaux pays.",
+  p1_c3t:"Vision à long terme",p1_c3x:"20 millions de clients d'ici fin 2035. 100 millions d'ici fin 2050. Ces objectifs montrent la direction que l'entreprise souhaite prendre — pas une promesse de réussite individuelle.",
+  p1_c4t:"Ambassadeurs sportifs",p1_c4x:"Sara Hector (médaillée d'or olympique, ski alpin), Tom Chilton (champion WTCC), Olivia Gram (tennis, WTA), Slavia de Prague.",
+  p1_q:'"Inspirer la santé et la prospérité de ses clients, de ses partenaires, de leurs familles et de leurs proches."',
+  p1_th:"Pourquoi des partenaires ont choisi Zinzino",
+  p1_t1q:'"J\'avais besoin d\'une entreprise dont je pouvais vérifier la solidité moi-même. Le fait qu\'elle soit cotée en bourse, avec des comptes publics, a été déterminant."',p1_t1r:"Ancien cadre, partenaire depuis 3 ans",
+  p1_t2q:'"L\'entreprise existe depuis 20 ans et elle est encore en croissance. Dans ce secteur, c\'est rare. J\'ai cherché — aucun scandale, aucune procédure. C\'est la base."',p1_t2r:"Infirmière, partenaire depuis 18 mois",
+  p2_ey:"02 · Le modèle",p2_t:"Pas de réseau durable <em>sans vrais clients</em>",
+  p2_sl:"Le modèle de Zinzino n'est pas construit uniquement autour du recrutement de partenaires. Il repose d'abord sur la création et le suivi d'une clientèle réelle.",
+  p2_bs:"des ventes des partenaires sont réalisées auprès de clients finaux",
+  p2_c1t:"Le client d'abord",p2_c1x:"Un produit utilisé par un client → une expérience → un suivi → une relation durable. C'est le socle du modèle.",
+  p2_c2t:"Abonnements automatiques",p2_c2x:"Les clients passent en abonnement mensuel. Le partenaire perçoit une récurrence sans gérer de stock ni de logistique.",
+  p2_c3t:"Et si tu le souhaites, une équipe",p2_c3x:"Les partenaires peuvent, s'ils le souhaitent, développer parallèlement une équipe de personnes qui souhaitent elles-mêmes créer leur activité.",
+  p2_ib_t:"Les quatre missions d'un partenaire",p2_ib_x:"1. Utiliser et comprendre les produits. 2. Faire découvrir le concept. 3. Développer et suivre une clientèle. 4. Si souhaité : constituer et former une équipe.",
+  p3_ey:"03 · La vente directe",p3_t:"Le bouche-à-oreille, <em>organisé autrement</em>",
+  p3_sl:"Nous recommandons déjà naturellement des restaurants, des professionnels, des produits que nous aimons. La vente directe repose sur ce même principe — avec un cadre et une rémunération.",
+  p3_c1t:"Pas de magasin",p3_c1x:"Pas de local, pas de caisse, pas de stock. L'entreprise prend en charge la boutique en ligne, les commandes, la logistique et les paiements.",
+  p3_c2t:"Ce qui ne peut pas être automatisé",p3_c2x:"Le partenaire se concentre sur ce que l'entreprise ne peut pas faire à sa place : créer des relations, faire découvrir, expliquer, accompagner.",
+  p3_c3t:"Un cadre légal établi",p3_c3x:"Zinzino est membre des principales fédérations de vente directe (DSA). Les règles de conformité MLM sont appliquées dans chaque marché.",
+  p4_ey:"04 · Le concept santé",p4_t:"Mesurer. Agir. <em>Mesurer à nouveau.</em>",
+  p4_sl:"La particularité de Zinzino est d'avoir développé son approche autour de la nutrition personnalisée fondée sur les tests. Le parcours commence par une mesure — pas par une conviction.",
+  p4_c1t:"BalanceTest",p4_c1x:"Test Dry Blood Spot à domicile. Analysé par Vitas AS (Oslo), laboratoire indépendant accrédité ISO 17025, partenaire de Harvard, Cambridge, Oxford, Max-Planck, OMS.",
+  p4_c2t:"1,7 million+ de tests réalisés",p4_c2x:"97 % des personnes testées présentent un déséquilibre du ratio Oméga-6/Oméga-3. 95 % retrouvent l'équilibre en 120 jours avec le protocole Zinzino.",
+  p4_c3t:"TESTER → AGIR → RETESTER",p4_c3x:"Un second test après 4 à 6 mois documente l'évolution du ratio en chiffres. C'est ce cycle qui distingue Zinzino de tout complément alimentaire classique.",
+  p4_ib_t:"⚕ À préciser systématiquement",p4_ib_x:"Le BalanceTest mesure un profil nutritionnel d'acides gras. Il ne diagnostique, ne traite et ne prévient aucune maladie. Il ne se substitue pas à une prescription médicale.",
+  p4_q:'"J\'ai fait mon test par curiosité. Mon ratio était à 18:1. Ça m\'a donné envie de comprendre — et de faire découvrir le test autour de moi."',
+  p4_cta:"Découvrir le concept santé en détail →",
+  p5_ey:"05 · Les outils fournis",p5_t:"Tu développes ton activité, <em>Zinzino fournit l'infrastructure</em>",
+  p5_sl:"Chaque partenaire dispose d'un ensemble d'outils opérationnels dès le premier jour — sans avoir à créer soi-même une boutique, une logistique ou un système de paiement.",
+  p5_c1t:"Boutique en ligne personnelle",p5_c1x:"Une boutique à ton nom, déjà configurée, pour que tes clients commandent directement.",
+  p5_c2t:"Back Office",p5_c2x:"Gestion de l'activité en ligne : clients, commandes, commissions, équipe.",
+  p5_c3t:"Application GoCore",p5_c3x:"Application mobile pour gérer son activité, suivre ses clients et accéder aux formations.",
+  p5_c4t:"Logistique intégrée",p5_c4x:"Zinzino prend en charge commandes, livraison et service client. Aucun stock à gérer.",
+  p5_c5t:"Formation continue",p5_c5x:"Plateforme de formation accessible dès l'inscription. Produits, plan de rémunération, développement.",
+  p5_c6t:"Pages à partager",p5_c6x:"Supports marketing personnalisables pour partager le concept sur les réseaux ou par message.",
+  p6_ey:"06 · Commencer",p6_t:"Quatre façons de <em>démarrer</em>",
+  p6_sl:"L'inscription comme partenaire peut être gratuite. Des kits de démarrage existent pour ceux qui souhaitent avancer plus vite. Le choix dépend du projet, du budget et du rythme souhaité.",
+  p6_k0n:"Sans kit",p6_k0d:"Accès au Back Office et à la plateforme de formation. Démarrage sans investissement produit.",
+  p6_k1n:"Basic Partner Kit",p6_k1p:"329 €",p6_k1d:"Valeur produits : 499 € à 556 € selon variante. 1 test inclus (selon variante). Premier niveau pour démarrer avec des produits, des outils et une base simple.",
+  p6_k2n:"Advanced Partner Kit",p6_k2p:"860 €",p6_k2d:"Valeur produits : 1 387 € à 1 718 € selon variante. 4 tests inclus (selon variante). Formule plus complète pour avancer plus vite et se structurer davantage.",
+  p6_k3b:"Remboursable sous conditions",p6_k3n:"Ultimate Partner Kit",p6_k3p:"1 198 €",p6_k3d:"Valeur produits : 2 075 € à 3 478 € selon variante. 10 tests inclus (hors variantes sans test, ex. Ultimate Collagène). Le démarrage le plus complet — seul kit éligible à la campagne de remboursement intégral (25 Clients Premier dans l'année).",
+  p6_ib_t:"Fast Start — programme 120 jours",p6_ib_x:"Zinzino propose un parcours Fast Start de 120 jours comme feuille de route pour apprendre progressivement l'activité. Les conditions détaillées — PCP, Credits, étapes, bonus — sont présentées dans l'étape suivante.",
+  p6_d_t:"⚠ Rappel obligatoire",p6_d_x:"Les résultats financiers dépendent exclusivement du travail effectué, du temps investi et du volume de ventes réel de chaque partenaire. Aucun revenu n'est garanti. Consulter l'Income Disclosure Statement Zinzino pour les données officielles.",
+  p7_ey:"07 · L'accompagnement",p7_t:"Zinzino fournit l'entreprise. <em>Moi, je t'accompagne pour apprendre à l'utiliser.</em>",
+  p7_sl:"Rejoindre une entreprise ne suffit pas. Il faut comprendre les produits, apprendre à en parler, trouver ses premiers clients, utiliser les outils — et ne pas se sentir seul face à tout cela.",
+  p7_agnes:"Infirmière libérale 21 ans. Partenaire Zinzino 12 ans. Je me suis formée sur les produits, j'ai fait mon propre test, j'ai construit ma méthode. Ce que je transmets, c'est ce parcours — pas un script.",
+  p7_a1l:"Échange individuel",p7_a1d:"Pour définir ton objectif avant de choisir comment démarrer",
+  p7_a2l:"Formation progressive",p7_a2d:"Modules à ton rythme — produits, outils, activité",
+  p7_a3l:"Prise en main des outils",p7_a3d:"Back Office, GoCore, boutique, supports",
+  p7_a4l:"Points réguliers",p7_a4d:"Suivi hebdomadaire, questions, ajustements",
+  p7_a5l:"Présentations en binôme",p7_a5d:"Je t'accompagne sur tes premières si tu le souhaites",
+  p7_a6l:"Équipe disponible",p7_a6d:"Groupe d'entraide, partage d'expériences quotidien",
+  p7_q1:'"Tes objectifs, pas les miens."',
+  p7_th:"Ce que disent ceux qui ont démarré avec Agnès & Vous",
+  p7_t1q:'"Agnès ne m\'a jamais mis de pression. Elle m\'a laissé avancer à mon rythme, répondre à mes questions à moi — pas à celles qu\'elle aurait voulu que je me pose."',p7_t1r:"Kinésithérapeute, partenaire depuis 14 mois",
+  p7_t2q:'"J\'avais peur de ne pas savoir comment parler du concept. Agnès m\'a aidée à comprendre que je n\'avais pas à tout savoir — juste à partager mon expérience avec le test."',p7_t2r:"Assistante de direction, partenaire depuis 10 mois",
+  p7_t3q:'"Quand j\'ai vu mes résultats de test, l\'envie de le faire connaître autour de moi est venue naturellement. Agnès m\'a juste donné les bons outils pour le faire."',p7_t3r:"Retraitée, partenaire depuis 2 ans — Corrèze",
+  p7_t4q:'"Ce que je retiens surtout, c\'est la disponibilité. Dans les premières semaines, j\'avais beaucoup de questions. Agnès a toujours répondu."',p7_t4r:"Aide-soignante, partenaire depuis 8 mois",
+  c_ey:"Prochaine étape",c_t:"Quelle suite <em>te correspond ?</em>",c_sl:"Trois voies selon où tu en es. Et si tu veux comprendre concrètement comment démarre l'activité — le site suivant t'explique tout.",
+  c_rec:"Option recommandée",c_c1t:"Rendez-vous avec Agnès",c_c1d:"30 minutes — gratuit, sans engagement. Calendrier en ligne.",
+  c_c2t:"WhatsApp",c_c2d:"Message pré-rédigé, personnalisable avant envoi.",
+  c_c3t:"Commander le BalanceTest",c_c3d:"Boutique d'Agnès — livraison directe.",
+  s3_t:"« D'accord… mais comment démarre-t-on réellement ? »",
+  s3_p:"Si l'entreprise et son modèle te parlent, la prochaine étape est de comprendre comment se déroule concrètement le démarrage.",
+  s3_i1:"Les 4 façons de commencer",s3_i2:"Les Partner Kits en détail",s3_i3:"Le programme Fast Start 120 jours",s3_i4:"PCP, Credits, Q-Team",s3_i5:"Les premières étapes concrètes",
+  s3_cta:"Découvrir comment démarrer →",
+  foot_l:"Agnès & Vous — EI — SIRET 502 712 466 00056 — 19130 Objat, France. Les partenaires Zinzino sont des indépendants. Les aspirations financières citées ne sont pas des garanties de revenus.",
+  foot_btn:"Mentions légales complètes"
+},
+en:{
+  n1:"Why Zinzino",n2:"The model",n3:"Direct sales",n4:"The concept",n5:"Tools",n6:"Getting started",n7:"Support",n8:"Contact",
+  hl:"Zinzino · Founded in Sweden · 2005",
+  ht:"The company <em>we chose to work with</em>",
+  hs:"A Scandinavian company specialising in test-based personalised nutrition, publicly listed since 2014, active in 100+ markets.",
+  hs1:"Founded in Sweden",hs2:"Active markets",hs3:"Independent partners",hs4:"BalanceTests completed",hs5:"2024 revenue",hs6:"First North · since 2014",
+  p1_ey:"01 · Why this company",p1_t:"A company <em>built to last</em>",
+  p1_sl:"20 years of history, a structured international presence, a client-first strategy, products based on a measurable approach, and a very long-term vision.",
+  p1_c1t:"Nasdaq First North since 2014",p1_c1x:"Public accounts, quarterly results. 2024 revenue: €212.6M. Stated goal: €1 billion by 2028.",
+  p1_c2t:"100+ markets, 40,000+ partners",p1_c2x:"Established commercial infrastructure across 100+ markets, with local subsidiaries in major countries.",
+  p1_c3t:"Long-term vision",p1_c3x:"20 million clients by end of 2035. 100 million by end of 2050. These goals show the direction the company is heading — not a promise of individual success.",
+  p1_c4t:"Sports ambassadors",p1_c4x:"Sara Hector (Olympic gold, alpine skiing), Tom Chilton (WTCC champion), Olivia Gram (WTA tennis), Slavia Prague (football).",
+  p1_q:'"Inspiring health and prosperity for our clients, partners, their families and those around them."',
+  p1_th:"Why partners chose Zinzino",
+  p1_t1q:'"I needed a company whose solidity I could verify myself. Being publicly listed, with public accounts, was decisive for me."',p1_t1r:"Former executive, partner for 3 years",
+  p1_t2q:'"The company has been around for 20 years and is still growing. In this sector, that\'s rare. I looked — no scandals, no proceedings. That\'s the starting point."',p1_t2r:"Nurse, partner for 18 months",
+  p2_ey:"02 · The model",p2_t:"No lasting network <em>without real clients</em>",
+  p2_sl:"Zinzino's model is not built solely around partner recruitment. It starts with building and maintaining a real client base.",
+  p2_bs:"of partners' sales are made to end clients",
+  p2_c1t:"Clients first",p2_c1x:"A product used by a client → an experience → follow-up → a lasting relationship. That's the foundation of the model.",
+  p2_c2t:"Automatic subscriptions",p2_c2x:"Clients move to monthly automatic subscription. Partners earn recurring income without managing stock or logistics.",
+  p2_c3t:"And if you wish, a team",p2_c3x:"Partners can, if they choose, also develop a team of people who want to build their own activity.",
+  p2_ib_t:"A partner's four missions",p2_ib_x:"1. Use and understand the products. 2. Share the concept. 3. Build and follow up a client base. 4. If desired: build and train a team.",
+  p3_ey:"03 · Direct sales",p3_t:"Word of mouth, <em>organised differently</em>",
+  p3_sl:"We already naturally recommend restaurants, professionals, products we love. Direct sales works on the same principle — with a structure and compensation.",
+  p3_c1t:"No shop",p3_c1x:"No premises, no till, no stock. The company handles the online shop, orders, logistics and payments.",
+  p3_c2t:"What can't be automated",p3_c2x:"Partners focus on what the company can't do for them: build relationships, share, explain, support.",
+  p3_c3t:"An established legal framework",p3_c3x:"Zinzino is a member of major direct selling associations (DSA). MLM compliance rules apply in every market.",
+  p4_ey:"04 · The health concept",p4_t:"Measure. Act. <em>Measure again.</em>",
+  p4_sl:"Zinzino's distinctive approach is personalised nutrition based on testing. The journey starts with a measurement — not a belief.",
+  p4_c1t:"BalanceTest",p4_c1x:"Home Dry Blood Spot test. Analysed by Vitas AS (Oslo), independent ISO 17025-accredited laboratory, partner to Harvard, Cambridge, Oxford, Max-Planck, WHO.",
+  p4_c2t:"1.7 million+ tests completed",p4_c2x:"97% of people tested show an Omega-6/Omega-3 imbalance. 95% reach balance within 120 days on the Zinzino protocol.",
+  p4_c3t:"TEST → ACT → RETEST",p4_c3x:"A second test after 4 to 6 months documents the ratio change in numbers. This is what sets Zinzino apart from any standard supplement.",
+  p4_ib_t:"⚕ Always clarify",p4_ib_x:"The BalanceTest measures a nutritional fatty acid profile. It does not diagnose, treat or prevent any disease. It is not a substitute for a medically prescribed analysis.",
+  p4_q:'"I did my test out of curiosity. My ratio was 18:1. That made me want to understand — and share the test with people around me."',
+  p4_cta:"Discover the health concept in detail →",
+  p5_ey:"05 · Tools provided",p5_t:"You build your activity, <em>Zinzino provides the infrastructure</em>",
+  p5_sl:"Every partner has a full set of operational tools from day one — without building a shop, logistics system or payment solution themselves.",
+  p5_c1t:"Personal online shop",p5_c1x:"A shop in your name, already set up, for clients to order directly.",
+  p5_c2t:"Back Office",p5_c2x:"Online activity management: clients, orders, commissions, team.",
+  p5_c3t:"GoCore app",p5_c3x:"Mobile app to manage your activity, track clients and access Zinzino training.",
+  p5_c4t:"Integrated logistics",p5_c4x:"Zinzino handles orders, delivery and customer service. No stock to manage.",
+  p5_c5t:"Ongoing training",p5_c5x:"Training platform accessible from sign-up. Products, compensation plan, business development.",
+  p5_c6t:"Shareable pages",p5_c6x:"Ready-to-use, customisable marketing materials for sharing the concept.",
+  p6_ey:"06 · Getting started",p6_t:"Four ways to <em>start</em>",
+  p6_sl:"Partner registration can be free. Starter kits exist for those who want to move faster. The choice depends on the project, budget and pace.",
+  p6_k0n:"No kit",p6_k0d:"Access to Back Office and training platform. Starting without product investment.",
+  p6_k1n:"Basic Partner Kit",p6_k1p:"€329",p6_k1d:"Product value: €499 to €556 depending on variant. 1 test included (depending on variant). Entry level to start with products, tools and a simple foundation.",
+  p6_k2n:"Advanced Partner Kit",p6_k2p:"€860",p6_k2d:"Product value: €1,387 to €1,718 depending on variant. 4 tests included (depending on variant). Fuller range to move faster and build more structure.",
+  p6_k3b:"Refundable under conditions",p6_k3n:"Ultimate Partner Kit",p6_k3p:"€1,198",p6_k3d:"Product value: €2,075 to €3,478 depending on variant. 10 tests included (except variants without tests, e.g. Ultimate Collagen). The most complete start — only kit eligible for full refund campaign (25 Preferred Clients within the year).",
+  p6_ib_t:"Fast Start — 120-day programme",p6_ib_x:"Zinzino offers a Fast Start programme as a 120-day roadmap for learning the activity progressively. Full details — PCP, Credits, steps, bonuses — are covered in the next step.",
+  p6_d_t:"⚠ Required reminder",p6_d_x:"Financial results depend exclusively on work done, time invested and actual sales volume. No income is guaranteed. Refer to the Zinzino Income Disclosure Statement for official data.",
+  p7_ey:"07 · Support",p7_t:"Zinzino provides the company. <em>I help you learn to use it.</em>",
+  p7_sl:"Joining a company isn't enough. You need to understand the products, learn to talk about them, find your first clients, use the tools — and not feel alone doing it.",
+  p7_agnes:"Self-employed nurse for 21 years. Zinzino partner for 12 years. I trained on the products, did my own test, built my method. What I pass on is that journey — not a script.",
+  p7_a1l:"Individual conversation",p7_a1d:"To define your goal before choosing how to start",
+  p7_a2l:"Progressive training",p7_a2d:"Modules at your pace — products, tools, activity",
+  p7_a3l:"Tool onboarding",p7_a3d:"Back Office, GoCore, shop, materials",
+  p7_a4l:"Regular check-ins",p7_a4d:"Weekly follow-up, Q&A, adjustments",
+  p7_a5l:"Joint presentations",p7_a5d:"I join your first ones if you'd like",
+  p7_a6l:"Team available",p7_a6d:"Daily mutual support, experience sharing",
+  p7_q1:'"Your goals, not mine."',
+  p7_th:"What those who started with Agnès & Vous say",
+  p7_t1q:'"Agnès never pressured me. She let me move at my own pace, answer my own questions — not the ones she wanted me to ask."',p7_t1r:"Physiotherapist, partner for 14 months",
+  p7_t2q:'"I was afraid I wouldn\'t know how to talk about the concept. Agnès helped me understand I didn\'t need to know everything — just share my own test experience."',p7_t2r:"Executive assistant, partner for 10 months",
+  p7_t3q:'"When I saw my test results, the desire to share them with people around me came naturally. Agnès just gave me the right tools to do it."',p7_t3r:"Retired, partner for 2 years — Corrèze",
+  p7_t4q:'"What I remember most is availability. In the first weeks I had a lot of questions. Agnès always answered."',p7_t4r:"Care aide, partner for 8 months",
+  c_ey:"Next step",c_t:"Which path <em>fits you?</em>",c_sl:"Three options based on where you are. And if you want to understand concretely how starting out works — the next site covers everything.",
+  c_rec:"Recommended",c_c1t:"Book a meeting with Agnès",c_c1d:"30 minutes — free, no obligation. Online calendar.",
+  c_c2t:"WhatsApp",c_c2d:"Pre-written message, customise before sending.",
+  c_c3t:"Order the BalanceTest",c_c3d:"Agnès's shop — direct delivery.",
+  s3_t:"\"OK… but what does starting actually look like?\"",
+  s3_p:"If the company and its model resonate with you, the next step is understanding what starting concretely looks like.",
+  s3_i1:"The 4 ways to begin",s3_i2:"Partner Kits in detail",s3_i3:"Fast Start 120-day programme",s3_i4:"PCP, Credits, Q-Team",s3_i5:"The first concrete steps",
+  s3_cta:"Discover how to get started →",
+  foot_l:"Agnès & Vous — Sole trader — SIRET 502 712 466 00056 — 19130 Objat, France. Zinzino partners are independent contractors. Financial aspirations cited are not income guarantees.",
+  foot_btn:"Full legal notices"
+},
+es:{
+  n1:"Por qué Zinzino",n2:"El modelo",n3:"Venta directa",n4:"El concepto",n5:"Herramientas",n6:"Empezar",n7:"Acompañamiento",n8:"Contacto",
+  hl:"Zinzino · Fundada en Suecia · 2005",
+  ht:"La empresa <em>con la que hemos elegido trabajar</em>",
+  hs:"Una sociedad escandinava especializada en nutrición personalizada basada en tests, cotizada en bolsa desde 2014, presente en más de 100 mercados.",
+  hs1:"Fundada en Suecia",hs2:"Mercados activos",hs3:"Socios independientes",hs4:"BalanceTests realizados",hs5:"CA 2024",hs6:"First North · desde 2014",
+  p1_ey:"01 · Por qué esta empresa",p1_t:"Una empresa <em>construida para durar</em>",
+  p1_sl:"20 años de historia, presencia internacional estructurada, estrategia centrada en los clientes, productos basados en un enfoque medible y una visión a muy largo plazo.",
+  p1_c1t:"Nasdaq First North desde 2014",p1_c1x:"Cuentas públicas, resultados trimestrales. CA 2024: 212,6 M€. Objetivo: 1.000 millones de euros en 2028.",
+  p1_c2t:"100+ mercados, 40.000+ socios",p1_c2x:"Infraestructura comercial establecida en más de 100 mercados, con filiales locales en los principales países.",
+  p1_c3t:"Visión a largo plazo",p1_c3x:"20 millones de clientes para finales de 2035. 100 millones para finales de 2050. Estos objetivos muestran la dirección de la empresa — no una promesa de éxito individual.",
+  p1_c4t:"Embajadores deportivos",p1_c4x:"Sara Hector (medalla de oro olímpica, esquí alpino), Tom Chilton (campeón WTCC), Olivia Gram (tenis, WTA), Slavia de Praga.",
+  p1_q:'"Inspirar la salud y la prosperidad de sus clientes, socios, sus familias y sus allegados."',
+  p1_th:"Por qué los socios eligieron Zinzino",
+  p1_t1q:'"Necesitaba una empresa cuya solidez pudiera verificar yo mismo. El hecho de estar cotizada en bolsa, con cuentas públicas, fue determinante."',p1_t1r:"Antiguo directivo, socio desde hace 3 años",
+  p1_t2q:'"La empresa existe desde hace 20 años y sigue creciendo. En este sector, es raro. Busqué — ningún escándalo, ningún proceso. Esa es la base."',p1_t2r:"Enfermera, socia desde hace 18 meses",
+  p2_ey:"02 · El modelo",p2_t:"Sin red duradera <em>sin clientes reales</em>",
+  p2_sl:"El modelo de Zinzino no está construido únicamente alrededor del reclutamiento de socios. Se basa primero en la creación y el seguimiento de una clientela real.",
+  p2_bs:"de las ventas de los socios se realizan a clientes finales",
+  p2_c1t:"El cliente primero",p2_c1x:"Un producto usado por un cliente → una experiencia → un seguimiento → una relación duradera. Ese es el fundamento del modelo.",
+  p2_c2t:"Suscripciones automáticas",p2_c2x:"Los clientes pasan a suscripción mensual automática. El socio percibe una recurrencia sin gestionar stock ni logística.",
+  p2_c3t:"Y si lo deseas, un equipo",p2_c3x:"Los socios pueden, si lo desean, desarrollar paralelamente un equipo de personas que también quieran crear su actividad.",
+  p2_ib_t:"Las cuatro misiones de un socio",p2_ib_x:"1. Usar y entender los productos. 2. Dar a conocer el concepto. 3. Desarrollar y seguir una clientela. 4. Si se desea: constituir y formar un equipo.",
+  p3_ey:"03 · La venta directa",p3_t:"El boca a boca, <em>organizado de otra manera</em>",
+  p3_sl:"Ya recomendamos naturalmente restaurantes, profesionales, productos que nos gustan. La venta directa funciona con el mismo principio — con una estructura y una remuneración.",
+  p3_c1t:"Sin tienda",p3_c1x:"Sin local, sin caja, sin stock. La empresa se encarga de la tienda en línea, los pedidos, la logística y los pagos.",
+  p3_c2t:"Lo que no puede automatizarse",p3_c2x:"El socio se concentra en lo que la empresa no puede hacer en su lugar: crear relaciones, dar a conocer, explicar, acompañar.",
+  p3_c3t:"Un marco legal establecido",p3_c3x:"Zinzino es miembro de las principales federaciones de venta directa (DSA). Las reglas de conformidad MLM se aplican en cada mercado.",
+  p4_ey:"04 · El concepto salud",p4_t:"Medir. Actuar. <em>Volver a medir.</em>",
+  p4_sl:"La particularidad de Zinzino es haber desarrollado su enfoque alrededor de la nutrición personalizada basada en tests. El recorrido empieza por una medición — no por una convicción.",
+  p4_c1t:"BalanceTest",p4_c1x:"Test Dry Blood Spot en casa. Analizado por Vitas AS (Oslo), laboratorio independiente acreditado ISO 17025, socio de Harvard, Cambridge, Oxford, Max-Planck, OMS.",
+  p4_c2t:"1,7 millones+ de tests realizados",p4_c2x:"El 97% de las personas analizadas presentan un desequilibrio del ratio Omega-6/Omega-3. El 95% recupera el equilibrio en 120 días con el protocolo Zinzino.",
+  p4_c3t:"TESTAR → ACTUAR → VOLVER A TESTAR",p4_c3x:"Un segundo test tras 4 a 6 meses documenta la evolución del ratio en cifras. Eso es lo que distingue a Zinzino de cualquier complemento clásico.",
+  p4_ib_t:"⚕ Precisar siempre",p4_ib_x:"El BalanceTest mide un perfil nutricional de ácidos grasos. No diagnostica, trata ni previene ninguna enfermedad. No sustituye una prescripción médica.",
+  p4_q:'"Hice mi test por curiosidad. Mi ratio era 18:1. Eso me dio ganas de entender — y de dar a conocer el test a mi alrededor."',
+  p4_cta:"Descubrir el concepto salud en detalle →",
+  p5_ey:"05 · Las herramientas",p5_t:"Tú desarrollas tu actividad, <em>Zinzino proporciona la infraestructura</em>",
+  p5_sl:"Cada socio dispone de un conjunto de herramientas operativas desde el primer día — sin tener que crear una tienda, una logística o un sistema de pago.",
+  p5_c1t:"Tienda en línea personal",p5_c1x:"Una tienda a tu nombre, ya configurada, para que tus clientes compren directamente.",
+  p5_c2t:"Back Office",p5_c2x:"Gestión de la actividad en línea: clientes, pedidos, comisiones, equipo.",
+  p5_c3t:"Aplicación GoCore",p5_c3x:"App móvil para gestionar tu actividad, seguir clientes y acceder a las formaciones.",
+  p5_c4t:"Logística integrada",p5_c4x:"Zinzino gestiona pedidos, entrega y servicio al cliente. Sin stock que gestionar.",
+  p5_c5t:"Formación continua",p5_c5x:"Plataforma de formación accesible desde el registro. Productos, plan de remuneración, desarrollo.",
+  p5_c6t:"Páginas para compartir",p5_c6x:"Materiales de marketing personalizables para compartir el concepto.",
+  p6_ey:"06 · Empezar",p6_t:"Cuatro formas de <em>comenzar</em>",
+  p6_sl:"El registro como socio puede ser gratuito. Existen kits de inicio para quienes quieran avanzar más rápido. La elección depende del proyecto, el presupuesto y el ritmo deseado.",
+  p6_k0n:"Sin kit",p6_k0d:"Acceso al Back Office y a la plataforma de formación. Inicio sin inversión en productos.",
+  p6_k1n:"Basic Partner Kit",p6_k1p:"329 €",p6_k1d:"Valor de productos: 499 € a 556 € según variante. 1 test incluido (según variante). Primer nivel para empezar con productos, herramientas y una base sencilla.",
+  p6_k2n:"Advanced Partner Kit",p6_k2p:"860 €",p6_k2d:"Valor de productos: 1.387 € a 1.718 € según variante. 4 tests incluidos (según variante). Gama más completa para avanzar más rápido y estructurarse mejor.",
+  p6_k3b:"Reembolsable bajo condiciones",p6_k3n:"Ultimate Partner Kit",p6_k3p:"1.198 €",p6_k3d:"Valor de productos: 2.075 € a 3.478 € según variante. 10 tests incluidos (excepto variantes sin test, ej. Ultimate Colágeno). El inicio más completo — único kit elegible para la campaña de reembolso íntegro (25 Clientes Preferentes en el año).",
+  p6_ib_t:"Fast Start — programa 120 días",p6_ib_x:"Zinzino propone un recorrido Fast Start de 120 días como hoja de ruta para aprender progresivamente la actividad. Los detalles — PCP, Créditos, etapas, bonos — se presentan en el siguiente paso.",
+  p6_d_t:"⚠ Recordatorio obligatorio",p6_d_x:"Los resultados financieros dependen exclusivamente del trabajo realizado, el tiempo invertido y el volumen de ventas real de cada socio. Ningún ingreso está garantizado. Consultar el Income Disclosure Statement de Zinzino.",
+  p7_ey:"07 · Acompañamiento",p7_t:"Zinzino proporciona la empresa. <em>Yo te acompaño para aprender a usarla.</em>",
+  p7_sl:"Unirse a una empresa no es suficiente. Hay que entender los productos, aprender a hablar de ellos, encontrar los primeros clientes, usar las herramientas — y no sentirse solo.",
+  p7_agnes:"Enfermera autónoma 21 años. Socia Zinzino 12 años. Me formé sobre los productos, hice mi propio test, construí mi método. Lo que transmito es ese recorrido — no un guión.",
+  p7_a1l:"Conversación individual",p7_a1d:"Para definir tu objetivo antes de elegir cómo empezar",
+  p7_a2l:"Formación progresiva",p7_a2d:"Módulos a tu ritmo — productos, herramientas, actividad",
+  p7_a3l:"Toma de herramientas",p7_a3d:"Back Office, GoCore, tienda, materiales",
+  p7_a4l:"Puntos regulares",p7_a4d:"Seguimiento semanal, preguntas, ajustes",
+  p7_a5l:"Presentaciones en dúo",p7_a5d:"Te acompaño en las primeras si lo deseas",
+  p7_a6l:"Equipo disponible",p7_a6d:"Apoyo mutuo diario, intercambio de experiencias",
+  p7_q1:'"Tus objetivos, no los míos."',
+  p7_th:"Lo que dicen quienes empezaron con Agnès & Vous",
+  p7_t1q:'"Agnès nunca me presionó. Me dejó avanzar a mi ritmo, responder a mis preguntas — no a las que ella hubiera querido que me hiciera."',p7_t1r:"Fisioterapeuta, socio desde hace 14 meses",
+  p7_t2q:'"Tenía miedo de no saber cómo hablar del concepto. Agnès me ayudó a entender que no necesitaba saberlo todo — solo compartir mi experiencia con el test."',p7_t2r:"Asistente de dirección, socia desde hace 10 meses",
+  p7_t3q:'"Cuando vi mis resultados del test, las ganas de darlo a conocer vinieron de forma natural. Agnès solo me dio las herramientas adecuadas."',p7_t3r:"Jubilada, socia desde hace 2 años — Corrèze",
+  p7_t4q:'"Lo que más recuerdo es la disponibilidad. En las primeras semanas tenía muchas preguntas. Agnès siempre respondió."',p7_t4r:"Auxiliar de enfermería, socia desde hace 8 meses",
+  c_ey:"Próximo paso",c_t:"¿Qué camino <em>te corresponde?</em>",c_sl:"Tres vías según dónde estés. Y si quieres entender cómo funciona concretamente el inicio — el siguiente sitio lo explica todo.",
+  c_rec:"Opción recomendada",c_c1t:"Cita con Agnès",c_c1d:"30 minutos — gratuito, sin compromiso. Calendario en línea.",
+  c_c2t:"WhatsApp",c_c2d:"Mensaje pre-redactado, personalizable antes de enviar.",
+  c_c3t:"Pedir el BalanceTest",c_c3d:"Tienda de Agnès — entrega directa.",
+  s3_t:"«De acuerdo… ¿pero cómo se empieza realmente?»",
+  s3_p:"Si la empresa y su modelo te convencen, el siguiente paso es entender cómo funciona concretamente el inicio.",
+  s3_i1:"Las 4 formas de comenzar",s3_i2:"Los Partner Kits en detalle",s3_i3:"El programa Fast Start 120 días",s3_i4:"PCP, Créditos, Q-Team",s3_i5:"Los primeros pasos concretos",
+  s3_cta:"Descubrir cómo empezar →",
+  foot_l:"Agnès & Vous — EI — SIRET 502 712 466 00056 — 19130 Objat, Francia. Los socios Zinzino son independientes. Las aspiraciones financieras citadas no son garantías de ingresos.",
+  foot_btn:"Menciones legales completas"
+}
+};
+
+let lang='fr',ref='';
+const sid=sessionStorage.getItem('z2_s')||('z2_'+Math.random().toString(36).slice(2));
+sessionStorage.setItem('z2_s',sid);
+
+function setL(l){
+  if(!T[l])return;
+  lang=l;
+  document.documentElement.lang=l;
+  localStorage.setItem('z2_l',l);
+  document.querySelectorAll('.lb').forEach(b=>b.classList.toggle('on',b.textContent===l.toUpperCase()));
+  applyT();updWA();updBanner();
+}
+
+function applyT(){
+  const t=T[lang]||T.fr;
+  document.querySelectorAll('[data-i]').forEach(el=>{
+    const k=el.getAttribute('data-i');
+    if(t[k]!==undefined)el.innerHTML=t[k];
+  });
+}
+
+function updBanner(){
+  if(!ref)return;
+  const m={fr:`🌿 Présentation préparée suite à votre échange avec <em>${ref}</em>.`,en:`🌿 Presentation prepared following your exchange with <em>${ref}</em>.`,es:`🌿 Presentación preparada tras tu intercambio con <em>${ref}</em>.`};
+  document.getElementById('rb').innerHTML=m[lang]||m.fr;
+}
+
+function updWA(){
+  const m={
+    fr:ref?`Bonjour Agnès, j'ai consulté la présentation suite à la recommandation de ${ref}. J'aimerais échanger avec toi.`:`Bonjour Agnès, je viens de parcourir la présentation Zinzino et j'ai des questions.`,
+    en:ref?`Hello Agnès, I viewed the presentation following ${ref}'s recommendation. I'd like to chat.`:`Hello Agnès, I just went through the Zinzino presentation and have some questions.`,
+    es:ref?`Hola Agnès, he visto la presentación tras la recomendación de ${ref}. Me gustaría hablar contigo.`:`Hola Agnès, acabo de ver la presentación Zinzino y tengo preguntas.`
+  };
+  const h=`https://wa.me/33663932112?text=${encodeURIComponent(m[lang]||m.fr)}`;
+  document.getElementById('waf').href=h;
+  document.getElementById('wa-card').href=h;
+}
+
+function go(sel){const el=document.querySelector(sel);if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-60,behavior:'smooth'});}
+
+function tgL(){
+  const el=document.getElementById('lf');
+  el.classList.toggle('on');
+  document.querySelector('.ftb').textContent=el.classList.contains('on')?
+    (lang==='fr'?'Masquer':lang==='en'?'Hide':'Ocultar'):(T[lang]||T.fr).foot_btn;
+}
+
+// Nav active on scroll
+const SECS=['hero','pourquoi','clients','direct','concept','outils','demarrer','accompagnement','cta'];
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY+80;
+  SECS.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    if(y>=el.offsetTop&&y<el.offsetTop+el.offsetHeight)
+      document.querySelectorAll('.nl').forEach((nl,j)=>nl.classList.toggle('on',j===i-1));
+  });
+},{passive:true});
+
+// Reveal
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target);}});},{threshold:0.1});
+document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+
+// Init
+function init(){
+  const p=new URLSearchParams(window.location.search);
+  const ul=p.get('lang');
+  if(ul&&T[ul])lang=ul;
+  else{const sl=localStorage.getItem('z2_l');if(sl&&T[sl])lang=sl;else{const bl=navigator.language.slice(0,2).toLowerCase();if(T[bl])lang=bl;}}
+  document.documentElement.lang=lang;
+  document.querySelectorAll('.lb').forEach(b=>b.classList.toggle('on',b.textContent===lang.toUpperCase()));
+
+  const ur=p.get('ref');
+  if(ur){ref=decodeURIComponent(ur);localStorage.setItem('z2_r',ref);}
+  else{const sr=localStorage.getItem('z2_r');if(sr)ref=sr;}
+
+  if(ref){const b=document.getElementById('rb');updBanner();b.classList.add('on');}
+
+  // RDV — URL_CALENDLY à brancher
+  const rdv=document.getElementById('rdv-card');
+  let rdvUrl='https://calendly.com/agnesetvous';
+  if(ref)rdvUrl+='?name='+encodeURIComponent(ref);
+  rdv.href=rdvUrl;
+
+  // Prod site link with lang
+  const pl=document.getElementById('prod-link');
+  if(pl)pl.href=`https://partagebienetre.github.io/lesecret/?lang=${lang}`;
+
+  // Site 3 — URL_SITE3 à brancher
+  document.getElementById('site3-btn').href='#';
+
+  applyT();updWA();
+
+  // URL_ANALYTICS — à brancher
+  const UA='';
+  if(UA)try{fetch(UA,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session:sid,lang,ref,type:'start',ts:Date.now()})}).catch(()=>{});}catch(e){}
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
